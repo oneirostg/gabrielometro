@@ -1120,7 +1120,9 @@ function closeDlg(d){
   main.onfinish=()=>{ if (d._closing){ d.close(); d._closing=false; } stopDlgAnims(d); };
   clearTimeout(d._safe); d._safe=setTimeout(()=>{ if (d._closing){ stopDlgAnims(d); d.close(); d._closing=false; } }, 900);
 }
-document.querySelectorAll("dialog").forEach(d=>d.addEventListener("cancel",e=>{ e.preventDefault(); closeDlg(d); }));
+// Esc cierra la ventana con su animación. Ojo: el selector de archivos también lanza "cancel" al cerrarlo sin elegir nada,
+// y ese aviso sube hasta la ventana: solo cuenta el que es de la propia ventana
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("cancel",e=>{ if (e.target!==d) return; e.preventDefault(); closeDlg(d); }));
 // ---- Ajustes ----
 let proposals={}; // { uid: {items:[...]} } (solo el dueño las ve todas)
 // Apartados de Ajustes: se deslizan como las pestañas (hacia dentro desde la derecha, y al volver desde la izquierda)
