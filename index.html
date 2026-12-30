@@ -544,7 +544,9 @@ html.theme-fade .menu .sw-t{transition:background-color .48s cubic-bezier(.65,0,
 .fotos-grid:empty::before{content:"Aún no hay fotos.";grid-column:1/-1;color:var(--muted);font-size:.9rem}
 .foto-it{position:relative;aspect-ratio:1;border-radius:8px;background:var(--bg) center/cover no-repeat;border:1px solid var(--line);overflow:hidden}
 .foto-it button{position:absolute;left:6px;right:6px;bottom:6px;font-size:.78rem;padding:4px 6px;background:color-mix(in srgb,var(--surface) 88%,transparent)}
-.fotos-add{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;font-size:1.1rem;color:#fff;text-transform:uppercase;letter-spacing:.05em}
+.fotos-add{border-radius:6px}
+/* el selector de archivos se abre desde el botón (oculto así, y no con "hidden", para que todos los navegadores lo abran) */
+.file-off{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 </style>
 
 <script>try{const t=localStorage.getItem("gab-theme"); if(t) document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -696,7 +698,8 @@ html.theme-fade .menu .sw-t{transition:background-color .48s cubic-bezier(.65,0,
     <div class="fotos-grid" id="fotosGrid"></div>
     <div class="form-foot">
       <div class="msg" id="fotosMsg" role="status"></div>
-      <label class="btn fotos-add">Añadir fotos<input type="file" id="fotosIn" accept="image/*,.json" multiple hidden></label>
+      <button type="button" class="btn fotos-add" id="fotosAdd">Añadir fotos</button>
+      <input type="file" id="fotosIn" class="file-off" accept="image/*,.json,application/json" multiple>
     </div>
   </div>
   <div class="dlg-body" id="setLogout" hidden>
@@ -3263,6 +3266,7 @@ function updateFotos(){
       it.appendChild(del); grid.appendChild(it); }); });
 }
 $("mFotos").addEventListener("click",()=>{ setView("setFotos",true); updateFotos(); });
+$("fotosAdd").addEventListener("click",()=>$("fotosIn").click());
 $("fotosIn").addEventListener("change",async e=>{
   const files=[...(e.target.files||[])]; e.target.value=""; if (!files.length) return;
   const m=$("fotosMsg"); m.className="msg"; m.textContent="Subiendo…"; let ok=0, bad=0;
